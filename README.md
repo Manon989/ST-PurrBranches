@@ -1,4 +1,4 @@
-# PurrBranches · 故事分支 v1.6.1
+# PurrBranches · 故事分支 v1.6.2
 
 SillyTavern 原生第三方 UI 扩展，不是酒馆助手脚本，不依赖 QR 或正则。无需 npm 编译。
 
@@ -36,3 +36,8 @@ SillyTavern 原生第三方 UI 扩展，不是酒馆助手脚本，不依赖 QR 
 - 原生 touchstart/touchmove/touchend 与鼠标事件分离，12px 拖动阈值，避免触摸合成 click 重复触发；无需 Pointer Capture。
 - 浮动宿主改为无盒布局，点击时立即渲染独立页面。如渲染出错，显示错误详情及返回按钮，不再仅写控制台。
 - 参考 SillyPhone 与 CSSInspector 的移动端事件思路，独立实现。真实小猫馆仍需验证。
+
+## v1.6.2 · 页面显示修复
+- 分支与设置页独立挂载到 body 下的原生 dialog，优先使用 showModal 顶层，支持旧 WebView 的 open 属性回退。悬浮球不再随页面打开而被隐藏；关闭页面立即恢复聊天交互。
+- 页面使用明确的可读背景，避免酒馆主题透明度、裁切、层级及全局 section 样式干扰。选择分支先关闭页面，再聚焦酒馆输入框。
+- 未修改原提示词、API 与 Anima 记忆逻辑。实际小猫馆尚待验证。
