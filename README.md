@@ -1,13 +1,13 @@
-# PurrBranches · 故事分支 v1.5.0
+# PurrBranches · 故事分支 v1.6.0
 
 SillyTavern 原生第三方 UI 扩展，不是酒馆助手脚本，不依赖 QR 或正则。无需 npm 编译。
 
 ## 安装
-将本目录 `ST-PurrBranches` 放到 SillyTavern 的 `data/default-user/extensions/`（新版按用户安装）或 `public/scripts/extensions/third-party/`（全局第三方扩展）下。确认目录内直接包含 manifest.json、index.js、core.js、anima.js、style.css、ball.webp。刷新酒馆，在扩展设置中找到 PurrBranches。亦可将目录内文件上传自己的 GitHub 仓库根目录，然后从酒馆安装扩展菜单输入仓库 URL。
+将本目录 `ST-PurrBranches` 放到 SillyTavern 的 `data/default-user/extensions/`（新版按用户安装）或 `public/scripts/extensions/third-party/`（全局第三方扩展）下。确认目录内直接包含 manifest.json、index.js、core.js、anima.js、style.css、ball.webp。刷新酒馆，点击聊天页 QQ 人悬浮球进入独立页面。亦可将目录内文件上传自己的 GitHub 仓库根目录，然后从酒馆安装扩展菜单输入仓库 URL。
 
 ## 使用
 - 五个分支以完整小说卡片连续展示，不需要折叠或展开；上下滑动正文阅读区即可查看全部内容。常规屏幕顶部模式切换与底部生成操作固定可见，矮屏自动改为整个面板滚动。
-- 默认手动生成：聊天页面右侧出现 48px QQ 人透明贴纸悬浮球（扩展设置中可实时调节 28–100px，自动保存大小），点击展开面板，拖动可自动吸附到左右边缘并记忆位置。面板和扩展设置均可切换手动/自动；自动模式在完整正文结束后发起独立请求，不自动打开面板。可用面板查看历史分支。
+- 默认手动生成：聊天页面右侧出现 48px QQ 人透明贴纸悬浮球（独立页面右上角设置中可实时调节 28–100px，自动保存大小），轻触打开独立全屏页面，拖动可自动吸附到左右边缘并记忆位置。独立页面可切换手动/自动；自动模式在完整正文结束后发起独立请求，不自动打开面板。可用面板查看历史分支。
 - 跟随酒馆：使用 generateQuietPrompt，沿用当前 API 和酒馆构建的聊天上下文；不直接写入聊天正文。旧版酒馆可能忽略输出长度。建议关闭原预设的故事分支模块，避免重复生成。
 - 独立 API：填写 OpenAI 兼容地址、模型 ID、API Key（只保留在页面内存，刷新后重填）；支持 /models 和 /chat/completions。默认地址为本地 127.0.0.1:2048/v1，可改。浏览器直连需要 API 支持 CORS，HTTPS 页面访问 HTTP 也可能受限；不绕过这些限制。
 - 独立连接配置：选择酒馆连接管理器已有 profile，可绕开浏览器直连 CORS，密钥由酒馆管理，不切换主聊天连接。该模式依赖支持 ConnectionManagerRequestService 的版本及有效连接配置。
@@ -20,8 +20,14 @@ SillyTavern 原生第三方 UI 扩展，不是酒馆助手脚本，不依赖 QR 
 本版保留上一版 QQ 人悬浮球、生成逻辑与提示词，新增 Anima 记忆读取。已通过语法检查、模拟世界书的总结解析、去重、字符限制、聊天切换和上下文构建测试。未连接实际酒馆或真实 API，具体版本和 WebView 兼容性仍需实测。
 
 ## Anima 记忆联动（1.5.0）
-- 扩展设置 → Anima 记忆联动，默认关闭；启用后手动、自动和重生成均读取当前聊天绑定世界书。支持跟随、独立直连、独立连接配置。
+- 悬浮球 → 设置 → Anima 记忆联动，默认关闭；启用后手动、自动和重生成均读取当前聊天绑定世界书。支持跟随、独立直连、独立连接配置。
 - 复用 Anima 的 `[ANIMA_Chat_History_Container]` 与 `[ANIMA_Knowledge_Container]` 已检索内容，以及 `anima_summary` 近期总结切片（默认 5，可设 0–50）。默认总内容上限 12000 字符。不会扫描其他角色或所有数据库。
 - 检查当前记忆只读取和统计，不调用生成 API。记忆作为额外上下文，不改默认提示词，不写入记忆库，不复制密钥。失败时提示并继续生成；切换聊天时丢弃本次读取。
 - 兼容目标：Anima Memory System 3.3.6 前端及其 anima-rag 后端。需要酒馆助手提供 getChatWorldbookName / getWorldbook 接口。参考 https://github.com/Ellinav/Anima-Memory-System 与 https://github.com/Ellinav/anima-rag 。
 - 复用的是 Anima 上次已写入的检索结果，并非重新执行向量/BM25 检索；如果尚未检索则只有可用总结。跟随酒馆可能同时由酒馆原生世界书机制注入相同记忆，无法保证完全去重；关闭本联动不会阻止 Anima 自己的注入。独立模式启用后会把记忆发给你选择的 API。
+
+## v1.6.0 · 独立页面与触摸修复
+- 轻触 QQ 人立即打开独立全屏故事页面（同一酒馆文档，不新开浏览器标签），移动超过 8px 才拖动；拖动结束吸边，不触发打开。
+- 五个分支直接展示全文、内部独立滚动，选择分支后返回酒馆并填入原输入框。右上角设置进入独立设置页，包含 API、提示词、Anima、悬浮球大小等所有详细配置。
+- 酒馆扩展栏只保留一个备用入口，不再包含详细表单。旧有配置、图片、核心提示词和记忆读取逻辑不变。
+- 本次实际手机 WebView 兼容性仍待实测。
