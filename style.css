@@ -58,3 +58,10 @@
 #pb-floating .pb-page .pb-memory-caption{flex:0 0 auto}
 #pb-floating #pb-prompt{min-height:200px}
 @media(max-height:420px){#pb-floating .pb-page .pb-panel-head{padding-top:8px;padding-bottom:7px}#pb-floating .pb-page .pb-panel-bar{padding:5px 12px}#pb-floating .pb-page .pb-panel-foot{padding-top:5px;padding-bottom:5px}}
+
+/* v1.6.1: the floating host has no viewport-sized hit-test box. */
+#pb-floating:not([hidden]){display:contents!important;position:static!important;isolation:auto!important;z-index:auto!important;}
+#pb-floating[hidden]{display:none!important}
+#pb-floating #pb-ball:not([hidden]){z-index:2147483000!important;pointer-events:auto!important;touch-action:none!important;display:grid!important;transform:none!important;opacity:1;}
+#pb-floating .pb-page:not([hidden]){z-index:2147483001!important;pointer-events:auto!important;display:flex!important;}
+#pb-floating .pb-page[hidden],#pb-floating #pb-ball[hidden]{display:none!important}
