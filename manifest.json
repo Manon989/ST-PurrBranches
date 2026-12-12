@@ -1,0 +1,10 @@
+{
+  "display_name": "PurrBranches · 故事分支",
+  "loading_order": 105,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Purr Studio",
+  "version": "1.5.0"
+}
